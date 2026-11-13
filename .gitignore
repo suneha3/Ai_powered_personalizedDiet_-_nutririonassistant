@@ -1,0 +1,41 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.pytest_cache/
+ml_model/dataset/*
+!ml_model/dataset/README.md
+ml_model/saved_model/*
+!ml_model/saved_model/.gitkeep
+.DS_Store
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# IDE and system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ML datasets and generated models
+ml_model/dataset/*
+!ml_model/dataset/README.md
+ml_model/saved_model/*
+!ml_model/saved_model/.gitkeep
