@@ -20,7 +20,7 @@ def predict():
     try:
         preds = predict_image(file.read(), top_k=3)
     except ModelUnavailable as exc:
-        return error(f"Food recognition model is not available: {exc}. Train it first (see README).", 503)
+        return error(f"Food recognition model is not available right now: {exc}", 503)
     except ValueError as exc:
         return error(str(exc))
     results = []

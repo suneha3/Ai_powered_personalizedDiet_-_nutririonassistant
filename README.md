@@ -5,7 +5,8 @@ University IROP project. Full-stack web app: **React + Vite + Tailwind** fronten
 
 > ## Honest project status (read first)
 > * All source code is written and the Python/JSX files were syntax-checked.
-> * **The food-recognition model is NOT included or trained.** You must download datasets and run `train.py` yourself
+> * **Deployed build uses a pretrained Food-101 model (Swin, ONNX int8) as a stopgap**; it knows 101 international dishes and only 20 of them have nutrition data in `foods.csv` (others ask the user to search manually). Indian dishes need the custom model below.
+> * **The custom food-recognition model is NOT included or trained.** You must download datasets and run `train.py` yourself
 >   (steps below). Until then `/api/food/predict` returns a clear *503 "model not available"* message. No fake predictions exist anywhere.
 > * **Accuracy numbers:** only quote values from `ml_model/saved_model/metrics.json` after you run `evaluate.py`.
 > * The automated tests, `npm install`, and the full app were **not executed** by the author of this ZIP (no network/PostgreSQL there).
