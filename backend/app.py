@@ -1,3 +1,4 @@
+import os
 import click
 from flask import Flask, jsonify
 from config import Config
@@ -55,7 +56,24 @@ def create_app(config_class=Config):
     return app
 
 
+def bootstrap(app):
+    """Run migrations + seed foods on startup (Render free tier has no pre-deploy hook)."""
+    from flask_migrate import upgrade
+    with app.app_context():
+        upgrade(directory=os.path.join(os.path.dirname(__file__), "migrations"))
+        from models import FoodItem
+        if FoodItem.query.count() == 0:
+            from services.seed import seed_foods
+            seed_foods()
+
+
 app = create_app()
+
+if os.getenv("AUTO_MIGRATE", "1") == "1" and not app.config.get("TESTING"):
+    try:
+        bootstrap(app)
+    except Exception as exc:  # keep API up even if DB is unreachable
+        print(f"[bootstrap] failed: {exc}", flush=True)
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
