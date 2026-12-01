@@ -16,7 +16,9 @@ class Config:
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY", "dev-only-secret-change-me")
     JWT_ACCESS_TOKEN_EXPIRES = timedelta(days=7)
-    CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")]
+    CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")] + [
+        "https://nutriai-web-ulou.onrender.com"
+    ]
     ML_MODEL_DIR = os.getenv("ML_MODEL_DIR", "../ml_model")
     MAX_CONTENT_LENGTH = int(os.getenv("MAX_UPLOAD_MB", "8")) * 1024 * 1024
 
